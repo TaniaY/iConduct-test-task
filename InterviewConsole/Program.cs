@@ -68,7 +68,7 @@ namespace InterviewConsole
 
         private static async Task GetEmployeeById(HttpClient client)
         {
-            var id = ReadInt("Employee ID: ");
+            var id = ReadEmployeeId();
             var response = await client.GetAsync(ServiceUrl + "/GetEmployeeById?id=" + id);
 
             await PrintResponse(response);
@@ -76,7 +76,7 @@ namespace InterviewConsole
 
         private static async Task EnableEmployee(HttpClient client)
         {
-            var id = ReadInt("Employee ID: ");
+            var id = ReadEmployeeId();
             var enable = ReadEnableValue();
             var response = await client.PutAsync(
                 ServiceUrl + "/EnableEmployee?id=" + id + "&enable=" + enable,
@@ -85,20 +85,20 @@ namespace InterviewConsole
             await PrintResponse(response);
         }
 
-        private static int ReadInt(string message)
+        private static int ReadEmployeeId()
         {
             int value;
 
             while (true)
             {
-                Console.Write(message);
+                Console.Write("Employee ID: ");
 
-                if (int.TryParse(Console.ReadLine(), out value))
+                if (int.TryParse(Console.ReadLine(), out value) && value > 0)
                 {
                     return value;
                 }
 
-                Console.WriteLine("Enter a number.");
+                Console.WriteLine("Enter an existing Employee ID starting from 1.");
             }
         }
 
