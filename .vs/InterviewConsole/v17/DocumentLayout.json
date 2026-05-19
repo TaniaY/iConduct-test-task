@@ -1,7 +1,20 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\user\\Desktop\\InterviewConsoleBackup.New\\InterviewConsoleBackup\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{80446DAE-C95C-4208-9BB4-A2064ED0BA43}|EmployeeService\\EmployeeService.csproj|c:\\users\\user\\source\\repos\\iconduct-test-task\\employeeservice\\employeeservice.svc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80446DAE-C95C-4208-9BB4-A2064ED0BA43}|EmployeeService\\EmployeeService.csproj|solutionrelative:employeeservice\\employeeservice.svc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{80446DAE-C95C-4208-9BB4-A2064ED0BA43}|EmployeeService\\EmployeeService.csproj|c:\\users\\user\\source\\repos\\iconduct-test-task\\employeeservice\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{80446DAE-C95C-4208-9BB4-A2064ED0BA43}|EmployeeService\\EmployeeService.csproj|solutionrelative:employeeservice\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{864DE593-43E7-402D-A654-DF50058D2BBA}|InterviewConsole\\InterviewConsole.csproj|c:\\users\\user\\source\\repos\\iconduct-test-task\\interviewconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{864DE593-43E7-402D-A654-DF50058D2BBA}|InterviewConsole\\InterviewConsole.csproj|solutionrelative:interviewconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 15,
           "Children": [
             {
               "$type": "Bookmark",
@@ -70,6 +83,45 @@
             {
               "$type": "Bookmark",
               "Name": "ST:130:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EmployeeService.svc.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\EmployeeService\\EmployeeService.svc.cs",
+              "RelativeDocumentMoniker": "EmployeeService\\EmployeeService.svc.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\EmployeeService\\EmployeeService.svc.cs",
+              "RelativeToolTip": "EmployeeService\\EmployeeService.svc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T10:20:47.676Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\EmployeeService\\Employee.cs",
+              "RelativeDocumentMoniker": "EmployeeService\\Employee.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\EmployeeService\\Employee.cs",
+              "RelativeToolTip": "EmployeeService\\Employee.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAEwBAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-19T10:21:41.138Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\InterviewConsole\\Program.cs",
+              "RelativeDocumentMoniker": "InterviewConsole\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\iConduct-test-task\\InterviewConsole\\Program.cs",
+              "RelativeToolTip": "InterviewConsole\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA0wEYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T22:21:58.783Z",
+              "EditorCaption": ""
             }
           ]
         },

@@ -1,40 +1,136 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace InterviewConsole
 {
     class Program
     {
+        private const string ServiceUrl = "http://localhost:64014/EmployeeService.svc";
+
         static void Main(string[] args)
         {
-            DataTable dtEmployees = GetQueryResult("SELECT * FROM Employee");
-        }
-        
-        private static DataTable GetQueryResult(string query)
-        {
-            var dt = new DataTable();
-
-			using (var connection = new SqlConnection("Data Source=(local);Initial Catalog=Test;User ID=sa;Password=pass@word1; "))
+            try
             {
-                connection.Open();
+                Run().GetAwaiter().GetResult();
+            }
+            catch (HttpRequestException exception)
+            {
+                Console.WriteLine("Request failed: " + exception.Message);
+                Console.WriteLine("Start EmployeeService on http://localhost:64014 first.");
+            }
+            catch (Exception exception)
+            {
+                Console.WriteLine("Error: " + exception.Message);
+            }
 
-                using (var command = connection.CreateCommand())
+            if (!Console.IsInputRedirected)
+            {
+                Console.WriteLine("Press any key to exit.");
+                Console.ReadKey();
+            }
+        }
+
+        private static async Task Run()
+        {
+            using (var client = new HttpClient())
+            {
+                while (true)
                 {
-					command.CommandText = query;
+                    Console.WriteLine();
+                    Console.WriteLine("1 - GetEmployeeById");
+                    Console.WriteLine("2 - EnableEmployee");
+                    Console.WriteLine("0 - Exit");
+                    Console.Write("Select action: ");
 
-                    using (var adapter = new SqlDataAdapter(command))
+                    var action = Console.ReadLine();
+
+                    if (action == "0")
                     {
-                        adapter.Fill(dt);
+                        return;
+                    }
+
+                    if (action == "1")
+                    {
+                        await GetEmployeeById(client);
+                    }
+                    else if (action == "2")
+                    {
+                        await EnableEmployee(client);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Unknown action.");
                     }
                 }
             }
+        }
 
-			return dt;
+        private static async Task GetEmployeeById(HttpClient client)
+        {
+            var id = ReadInt("Employee ID: ");
+            var response = await client.GetAsync(ServiceUrl + "/GetEmployeeById?id=" + id);
+
+            await PrintResponse(response);
+        }
+
+        private static async Task EnableEmployee(HttpClient client)
+        {
+            var id = ReadInt("Employee ID: ");
+            var enable = ReadEnableValue();
+            var response = await client.PutAsync(
+                ServiceUrl + "/EnableEmployee?id=" + id + "&enable=" + enable,
+                new StringContent(string.Empty));
+
+            await PrintResponse(response);
+        }
+
+        private static int ReadInt(string message)
+        {
+            int value;
+
+            while (true)
+            {
+                Console.Write(message);
+
+                if (int.TryParse(Console.ReadLine(), out value))
+                {
+                    return value;
+                }
+
+                Console.WriteLine("Enter a number.");
+            }
+        }
+
+        private static int ReadEnableValue()
+        {
+            while (true)
+            {
+                Console.Write("Enable employee? (y/n): ");
+
+                var value = Console.ReadLine().Trim().ToLowerInvariant();
+
+                if (value == "y" || value == "yes")
+                {
+                    return 1;
+                }
+
+                if (value == "n" || value == "no")
+                {
+                    return 0;
+                }
+
+                Console.WriteLine("Enter y or n.");
+            }
+        }
+
+        private static async Task PrintResponse(HttpResponseMessage response)
+        {
+            var content = await response.Content.ReadAsStringAsync();
+
+            Console.WriteLine();
+            Console.WriteLine("Status: " + (int)response.StatusCode + " " + response.ReasonPhrase);
+            Console.WriteLine(content);
         }
     }
 }
